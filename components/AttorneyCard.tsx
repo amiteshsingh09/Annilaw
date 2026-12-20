@@ -9,7 +9,7 @@ export default function AttorneyCard({ attorney, index }: AttorneyCardProps) {
   const initials = attorney.name.split(" ").map((name) => name[0]).join("").slice(0, 2);
 
   return (
-    <motion.article initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 0.55, delay: index * 0.08 }} className="group bg-firm-surface border border-white/8 hover:border-firm-brass/60 transition-colors duration-500 flex flex-col p-7 relative overflow-hidden">
+    <motion.article initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} whileHover={{ y: -8 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 0.55, delay: index * 0.08 }} className="group bg-firm-surface border border-white/8 hover:border-firm-brass/60 transition-colors duration-500 flex flex-col p-7 relative overflow-hidden">
       <div className={`w-full aspect-[1.35/1] bg-gradient-to-br ${attorney.gradient} relative flex items-end p-6 mb-7 overflow-hidden`}>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_25%,rgba(255,255,255,.22),transparent_36%)]" />
         <div className="absolute -right-7 -top-10 font-serif text-[11rem] leading-none text-white/10 select-none">§</div>

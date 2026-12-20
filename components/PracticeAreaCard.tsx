@@ -5,6 +5,7 @@ import { PracticeArea } from "@/lib/constants";
 
 interface PracticeAreaCardProps {
   practice: PracticeArea;
+  index?: number;
   isExpandable?: boolean;
   isExpanded?: boolean;
   onToggle?: () => void;
@@ -12,6 +13,7 @@ interface PracticeAreaCardProps {
 
 export default function PracticeAreaCard({
   practice,
+  index = 0,
   isExpandable = false,
   isExpanded = false,
   onToggle,
@@ -136,8 +138,9 @@ export default function PracticeAreaCard({
       className={`${baseStyles} ${borderStyles}`}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -5 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.6, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
     >
       {cardContent}
     </motion.div>
