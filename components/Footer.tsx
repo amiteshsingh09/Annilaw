@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { PRACTICE_AREAS } from "@/lib/constants";
+import { FIRM } from "@/lib/constants";
 
 export default function Footer() {
   return (
@@ -11,14 +12,14 @@ export default function Footer() {
         <div className="flex flex-col space-y-4">
           <Link href="/" className="flex flex-col">
             <span className="font-serif text-xl tracking-[0.08em] text-firm-ivory font-bold uppercase">
-              BLACKWOOD & ASSOCIATES
+              WANKHEDE AND PARTNER LLP
             </span>
             <span className="text-[7.5px] font-sans tracking-[0.25em] text-firm-muted uppercase">
-              ESTABLISHED 1987 // WE PURSUE JUSTICE
+              LEGAL PRACTICE // BILASPUR, CHHATTISGARH
             </span>
           </Link>
           <p className="text-sm font-sans text-firm-muted leading-relaxed max-w-xs">
-            Trusted counsel for complex corporate mergers, white-collar defense, and institutional wealth preservation. 
+            Legal representation, advisory and dispute resolution grounded in preparation and clear strategy.
           </p>
         </div>
 
@@ -44,16 +45,16 @@ export default function Footer() {
         {/* Column 3: Office Info */}
         <div className="flex flex-col space-y-4">
           <h4 className="font-serif text-xs tracking-[0.15em] text-firm-gold font-semibold uppercase">
-            Manhattan Office
+            Bilaspur Office
           </h4>
           <p className="text-xs font-sans text-firm-muted leading-relaxed uppercase tracking-wider">
-            750 Fifth Avenue, 42nd Floor<br />
-            New York, NY 10019
+            {FIRM.address[0]}<br />
+            {FIRM.address[1]}<br />
+            {FIRM.address[2]}
           </p>
           <p className="text-xs font-sans text-firm-muted leading-relaxed tracking-wider">
-            T: +1 (212) 555-0187<br />
-            F: +1 (212) 555-0188<br />
-            E: counsel@blackwoodlaw.com
+            E: {FIRM.email}<br />
+            Internship: {FIRM.internshipEmail}
           </p>
         </div>
 
@@ -63,7 +64,7 @@ export default function Footer() {
             Discretion Notice
           </h4>
           <p className="text-xs font-sans text-firm-muted leading-relaxed uppercase tracking-wide">
-            Consultations are held by prior appointment only. Absolute client confidentiality is maintained at all stages of communication.
+            For legal enquiries and internship applications, please write to the relevant firm email address.
           </p>
         </div>
       </div>
@@ -71,7 +72,7 @@ export default function Footer() {
       {/* Footer Bottom */}
       <div className="max-w-7xl mx-auto pt-8 border-t border-firm-gold/10 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-4">
         <span className="text-[10px] font-sans tracking-widest text-firm-muted uppercase">
-          © {new Date().getFullYear()} BLACKWOOD & ASSOCIATES. ALL RIGHTS RESERVED.
+          © {new Date().getFullYear()} WANKHEDE AND PARTNER LLP. ALL RIGHTS RESERVED.
         </span>
         <div className="flex space-x-6 text-[10px] font-sans tracking-widest text-firm-muted uppercase">
           <Link href="/contact" className="hover:text-firm-gold transition-colors duration-300">

@@ -1,8 +1,10 @@
+export type PracticeCategory = "Litigation" | "Advisory" | "Dispute Resolution" | "All";
+
 export interface PracticeArea {
   id: string;
   title: string;
-  category: 'Corporate' | 'Individual' | 'Defense' | 'All';
-  icon: string; // Key for matching custom SVGs
+  category: PracticeCategory;
+  icon: string;
   summary: string;
   details: string;
 }
@@ -12,176 +14,73 @@ export interface Attorney {
   title: string;
   focus: string;
   bio: string;
-  gradient: string; // Tailwind class string for gradient profile backgrounds
-  image?: string; // Optional actual portrait image
+  gradient: string;
+  email?: string;
+  phone?: string;
 }
 
-export interface Testimonial {
+export interface ClientLogo {
   name: string;
-  rating: number;
-  quote: string;
-  caseType: string;
+  shortName: string;
+  image?: string;
+  className?: string;
 }
 
-export interface TimelineEvent {
-  year: string;
-  title: string;
-  description: string;
-}
-
-export interface ValueItem {
-  num: string;
-  title: string;
-  description: string;
-}
+export const FIRM = {
+  name: "Wankhede And Partner LLP",
+  location: "Bilaspur, Chhattisgarh",
+  email: "wankhedeandpartnersllp@gmail.com",
+  internshipEmail: "internship.dkw@gmail.com",
+  phone: "9977280280",
+  address: ["402, Coconut Tower", "Hansa Vihar, Shrikant Verma Marg", "Bilaspur, Chhattisgarh"],
+};
 
 export const PRACTICE_AREAS: PracticeArea[] = [
-  {
-    id: 'corporate-law',
-    title: 'Corporate Law',
-    category: 'Corporate',
-    icon: 'balance',
-    summary: 'Strategic counsel for mergers, governance, venture transactions, and cross-border deals.',
-    details: 'Our corporate practice serves as counsel to high-growth startups, global enterprises, and venture funds. We advise on restructuring, regulatory compliance, venture financing rounds, intellectual asset strategy, and multi-jurisdictional mergers and acquisitions. We protect your company\'s commercial interests with unparalleled operational precision.'
-  },
-  {
-    id: 'criminal-defense',
-    title: 'White-Collar Defense',
-    category: 'Defense',
-    icon: 'shield',
-    summary: 'Aggressive representation and thorough defense strategies for high-stakes white-collar investigations.',
-    details: 'Defending executives, corporate boards, and enterprises against state and federal allegations. Our team excels at pre-indictment advocacy, internal audits, SEC investigations, tax fraud allegations, and complex litigation. We understand that in reputation-critical trials, absolute defense begins before a courtroom is even entered.'
-  },
-  {
-    id: 'real-estate',
-    title: 'Commercial Real Estate',
-    category: 'Corporate',
-    icon: 'building',
-    summary: 'Structuring institutional-grade acquisitions, developments, leases, and zoning matters.',
-    details: 'We guide real estate trusts, institutional developers, and capital networks through high-value commercial property transactions. Our expertise spans complex land acquisitions, environmental diligence, structural zoning permits, triple-net lease agreements, and multi-million dollar equity-backed real estate financings.'
-  },
-  {
-    id: 'intellectual-property',
-    title: 'Intellectual Property',
-    category: 'Corporate',
-    icon: 'scale',
-    summary: 'Securing patents, registering international trademarks, and prosecuting proprietary trade secrets.',
-    details: 'Protecting technological breakthroughs, creative designs, and brand sovereignty worldwide. We provide patent litigation, trademark portfolio management, trade secret protection programs, and transactional software licensing strategies. We transform intellectual capital into defensible business barriers.'
-  },
-  {
-    id: 'family-law',
-    title: 'Private Wealth & Asset Divestment',
-    category: 'Individual',
-    icon: 'briefcase',
-    summary: 'Discreet negotiation of high-net-worth matrimonial transitions, estates, and family capital trusts.',
-    details: 'Providing elegant solutions for generational transitions, asset preservation, and high-net-worth dissolutions. We manage pre-marital asset declarations, complex trust partitions, custody allocations, and generational tax planning with absolute confidentiality, honoring the delicate boundaries of family governance.'
-  },
-  {
-    id: 'immigration',
-    title: 'Global Mobility & Immigration',
-    category: 'Individual',
-    icon: 'globe',
-    summary: 'Securing executive visas, international investor status, and corporate talent transfers.',
-    details: 'Guiding global executives, extraordinary-ability individuals, and sovereign investors through complex immigration pathways. We handle EB-5 investor visas, L-1 corporate intra-company transfers, O-1 talent visas, and permanent residency programs, ensuring seamless worldwide operational mobility.'
-  }
+  { id: "civil", title: "Civil Law", category: "Litigation", icon: "scale", summary: "Representation and legal strategy for civil disputes, proceedings and remedies.", details: "The firm handles civil litigation, legal drafting, case preparation and representation before the High Court of Chhattisgarh, District Courts and other forums." },
+  { id: "writ-jurisdiction", title: "Writ Jurisdiction", category: "Litigation", icon: "balance", summary: "Constitutional remedies and writ proceedings before the High Court of Chhattisgarh.", details: "Our work includes drafting and conducting writ petitions, writ appeals and related constitutional proceedings, with careful attention to public-law remedies and procedure." },
+  { id: "criminal", title: "Criminal Law", category: "Litigation", icon: "shield", summary: "Diligent representation in criminal proceedings, appeals, bail matters and related litigation.", details: "The team works on criminal petitions, bail applications, criminal appeals and proceedings before the High Court and District Courts." },
+  { id: "arbitration", title: "Arbitration", category: "Dispute Resolution", icon: "gavel", summary: "Preparation, representation and strategy for arbitral proceedings and arbitration appeals.", details: "The firm appears before arbitral forums and handles arbitration-related drafting, proceedings, appeals and dispute-resolution strategy." },
+  { id: "banking-finance", title: "Banking & Finance", category: "Advisory", icon: "briefcase", summary: "Legal assistance for banking, finance, recovery and related commercial matters.", details: "The practice includes banking-law advice, financial disputes and related litigation, with an emphasis on clear documentation and practical legal solutions." },
+  { id: "anti-corruption", title: "Anti-Corruption", category: "Litigation", icon: "shield", summary: "Careful legal representation in matters involving public institutions and anti-corruption proceedings.", details: "The firm brings litigation experience and detailed legal research to matters involving public bodies, statutory authorities and anti-corruption issues." },
+  { id: "intellectual-property", title: "Intellectual Property", category: "Advisory", icon: "lightbulb", summary: "Research, advisory and dispute support for intellectual-property matters.", details: "The team has worked on intellectual-property research, corporate and commercial matters, and disputes requiring careful analysis of rights and documentation." },
+  { id: "real-estate", title: "Real Estate", category: "Advisory", icon: "building", summary: "Legal guidance for property, land, documentation and real-estate disputes.", details: "The firm advises and represents clients in property-related matters, with a focus on drafting, due diligence and effective dispute resolution." },
+  { id: "dispute-resolution", title: "Dispute Resolution", category: "Dispute Resolution", icon: "handshake", summary: "Strategic negotiation, mediation, arbitration and litigation support for complex disputes.", details: "Wankhede And Partner LLP combines court practice with mediation, negotiation and arbitration experience to help clients pursue sound and efficient resolutions." },
 ];
 
 export const ATTORNEYS: Attorney[] = [
-  {
-    name: 'Julian Blackwood',
-    title: 'Senior Managing Partner',
-    focus: 'Corporate Mergers & Private Equity',
-    bio: 'Julian founded the firm in 1987 with a philosophy of absolute excellence. With over three decades of experience orchestrating cross-border corporate mergers and managing regulatory disputes, he remains the lead strategist for our largest corporate clients. He holds a J.D. from Harvard Law School.',
-    gradient: 'from-amber-900/60 to-zinc-950',
-    image: '/julian_blackwood.png'
-  },
-  {
-    name: 'Elena Rostova',
-    title: 'Partner, White-Collar Defense',
-    focus: 'Criminal Advocacy & Investigations',
-    bio: 'Elena is a former federal prosecutor who brings razor-sharp criminal advocacy to white-collar defense cases. Celebrated for her strategic counter-investigations, she defends corporate leaders against SEC and DOJ enforcement actions with a record of pre-trial dismissals. She holds a J.D. from Yale Law School.',
-    gradient: 'from-zinc-800 to-amber-950/70',
-    image: '/elena_rostova.png'
-  },
-  {
-    name: 'Marcus Vance',
-    title: 'Senior Partner, Private Wealth & Assets',
-    focus: 'Institutional Trusts & Estate Governance',
-    bio: 'Marcus represents sovereign families, private equity founders, and institutional trusts in securing wealth transfers and complex asset structures. Known for his absolute discretion and creative structural mastery of tax frameworks, he advises on family governance. He holds a J.D. from Stanford Law School.',
-    gradient: 'from-neutral-900 via-amber-900/40 to-neutral-950',
-    image: '/marcus_vance.png'
-  }
+  { name: "Dhiraj Kumar Wankhede", title: "Managing Partner", focus: "Litigation · Constitutional Law · Dispute Resolution", phone: "9977280280", email: "d.k.wankhede@gmail.com", bio: "Advocate Dhiraj Kumar Wankhede brings nearly two decades of experience in litigation, constitutional law and dispute resolution. Enrolled with the Bar Council of Chhattisgarh in 2007, he appears before the High Court of Chhattisgarh, District Courts and tribunals. He has served as Government Advocate and as Standing Counsel for institutions including NHAI, MoRTH, NMC and UGC. He has also been appointed Mediator by the High Court of Chhattisgarh.", gradient: "from-[#a78658] to-[#2b2119]" },
+  { name: "Swati Wankhede", title: "Partner", focus: "Legal Practice", bio: "Swati Wankhede is a partner of Wankhede And Partner LLP. The supplied firm brief does not include further profile or contact details.", gradient: "from-[#8b6a47] to-[#1d1915]" },
+  { name: "Aniruddh Singh", title: "Senior Associate", focus: "Litigation · Constitutional Law · Commercial Disputes", phone: "7000145356", email: "aniruddhlaw@gmail.com", bio: "Aniruddh Singh works across litigation, constitutional law, commercial disputes, arbitration and government legal work. He appears before the High Court of Chhattisgarh, District Courts, tribunals and arbitral forums, and holds a B.B.A. LL.B. from Symbiosis Law School, Hyderabad.", gradient: "from-[#6f6254] to-[#171513]" },
+  { name: "Sanchit Bhatt", title: "Senior Associate", focus: "Civil Litigation · Legal Advisory", phone: "7415892981", email: "advsanchit98@gmail.com", bio: "Sanchit Bhatt practises in civil litigation, legal advisory work and court proceedings. He works on drafting, case management, legal research and client interaction, and appears before the High Court of Chhattisgarh, District Courts, tribunals and arbitral forums.", gradient: "from-[#92724f] to-[#171513]" },
+  { name: "Samyak Singhai", title: "Senior Associate", focus: "Criminal Justice · Litigation", phone: "7509220092", email: "advsamyaksinghai9@gmail.com", bio: "Samyak Singhai has postgraduate specialisation in the Criminal Justice System and experience in litigation, legal drafting and dispute resolution. He has appeared before the High Court of Chhattisgarh, District Courts and arbitral forums across the region.", gradient: "from-[#85715e] to-[#171513]" },
+  { name: "Aishley Shrivastava", title: "Associate", focus: "Civil & Criminal Litigation · Constitutional Law", phone: "9109830920", email: "aishley2@outlook.com", bio: "Aishley Shrivastava is an advocate practising before the High Court of Chhattisgarh. Her work includes civil and criminal writ petitions, bail applications, service matters, arbitration appeals, criminal appeals and legal research. She holds a B.A. LL.B. (Hons.) and an LL.M. in Corporate and Commercial Law.", gradient: "from-[#9f825e] to-[#211a15]" },
+  { name: "Shreya Daga", title: "Associate", focus: "Litigation · Taxation · Commercial Law", phone: "8839158600", email: "shreyadagalaw22@gmail.com", bio: "Shreya Daga works across litigation, taxation, commercial law, arbitration and contractual advisory matters. Her experience includes proceedings before the High Court, Tax Tribunal and Commercial Court, along with drafting, legal research and contract review.", gradient: "from-[#75604c] to-[#171513]" },
+  { name: "Aayush Tamboli", title: "Associate", focus: "Civil, Criminal & Constitutional Litigation", phone: "7581992289", email: "aayush.tamboli.advocate@gmail.com", bio: "Aayush Tamboli combines legal and commerce education in his work on statutory interpretation, judicial research, pleadings and litigation documents. His professional exposure includes civil, criminal, constitutional and service-related litigation.", gradient: "from-[#8e704e] to-[#171513]" },
+  { name: "Swati Ther", title: "Associate", focus: "Constitutional Law · Human Rights · ADR", phone: "9301892464", email: "kumariswatither@gmail.com", bio: "Swati Ther works in legal research, drafting, litigation support and court procedures. Her interests include constitutional law, criminal law, human rights, banking law, civil and writ litigation, arbitration and alternative dispute resolution.", gradient: "from-[#8a755c] to-[#171513]" },
+  { name: "Krish Agrawal", title: "Associate", focus: "Litigation · Constitutional Law · ADR", phone: "6261967809", email: "krishagrawal.official.3@gmail.com", bio: "Krish Agrawal has academic and practical exposure to judicial institutions, constitutional and human-rights matters, litigation and alternative dispute resolution. He holds a B.Com. LL.B. (Hons.) from Guru Ghasidas Vishwavidyalaya.", gradient: "from-[#827061] to-[#171513]" },
+  { name: "Vinay Singh Rathore", title: "Associate", focus: "Civil, Criminal & Revenue Matters", phone: "8085713828", email: "SICHYVINAY716@gmail.com", bio: "Vinay Singh Rathore is an advocate and legal advisor with experience in civil, criminal and revenue matters before the High Court of Chhattisgarh and District and Sessions Courts. He has also worked as Legal Advisor to the Municipal Corporation, Korba.", gradient: "from-[#8b6c4e] to-[#171513]" },
+  { name: "Alind Sahu", title: "Associate", focus: "Litigation · Public Law · Human Rights", phone: "8718905769", email: "alindsahu7@gmail.com", bio: "Alind Sahu is a law graduate with exposure to judicial institutions, constitutional and human-rights matters and courtroom proceedings. His internships include the Law Commission, Chhattisgarh Human Rights Commission, District and Sessions Court and High Court of Chhattisgarh.", gradient: "from-[#77624e] to-[#171513]" },
 ];
 
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    name: 'Victoria Montgomery',
-    rating: 5,
-    quote: 'Blackwood & Associates provided invaluable counsel during a highly contentious $400M international merger. Their precision, round-the-clock focus, and strategic negotiations saved the transaction from collapsing.',
-    caseType: 'Corporate M&A'
-  },
-  {
-    name: 'Dr. Raymond Sinclair',
-    rating: 5,
-    quote: 'When my healthcare startup faced an aggressive federal compliance audit, Elena Rostova\'s white-collar defense team acted immediately. Their swift internal investigation completely vindicated our clinical protocols.',
-    caseType: 'Regulatory Defense'
-  },
-  {
-    name: 'Alastair Stirling',
-    rating: 5,
-    quote: 'In restructuring our multi-generational family estate and overseas trusts, Marcus Vance demonstrated not only profound legal mastery but a level of personal discretion that is vanishingly rare today.',
-    caseType: 'Asset Governance'
-  },
-  {
-    name: 'Serena Vance-Cruz',
-    rating: 5,
-    quote: 'Protecting our core neural network patents required a firm that understands high-level technical innovation as well as courtroom combat. Their IP prosecution team secured our global patents with speed and authority.',
-    caseType: 'IP Litigation'
-  }
+export const CLIENT_LOGOS: ClientLogo[] = [
+  { name: "National Highway Authority of India", shortName: "NHAI", image: "/images/client-nhai.jpeg" },
+  { name: "National Medical Commission", shortName: "NMC", image: "/images/client-nmc.jpg" },
+  { name: "Ministry of Road Transport & Highways", shortName: "MoRTH", image: "/images/client-morth.png" },
+  { name: "University Grants Commission", shortName: "UGC", image: "/images/client-ugc.jpeg" },
+  { name: "Chhattisgarh State Co-operative Marketing Federation Ltd", shortName: "Chhattisgarh State Co-operative Marketing Federation" },
 ];
 
-export const TIMELINE_EVENTS: TimelineEvent[] = [
-  {
-    year: '1987',
-    title: 'The Foundation',
-    description: 'Julian Blackwood establishes Blackwood & Associates in a small office overlooking Manhattan, determined to bring rigorous, boutique legal advisory to elite enterprises.'
-  },
-  {
-    year: '1998',
-    title: 'National Prominence',
-    description: 'The firm expands to defend key financial institutions in major federal investigations, establishing our highly acclaimed White-Collar Defense practice.'
-  },
-  {
-    year: '2008',
-    title: 'Global Reach',
-    description: 'Blackwood & Associates opens its International Transatlantic Desk, facilitating multi-jurisdictional mergers and cross-border wealth management for global families.'
-  },
-  {
-    year: '2018',
-    title: 'Technological Frontier',
-    description: 'Coinciding with the rise of AI and biotechnology, we launch our dedicated Intellectual Property and High-Tech Litigation group to defend frontier inventions.'
-  },
-  {
-    year: '2026',
-    title: 'A Modern Dynasty',
-    description: 'Still operating from our Manhattan headquarters with a highly curated group of partners, the firm is named a premier trusted counsel for high-stakes disputes.'
-  }
+export const OFFICE_IMAGES = [
+  { src: "/images/office-04.jpeg", alt: "Consultation room with a conference table and courtroom painting" },
+  { src: "/images/office-05.jpeg", alt: "Private office with legal library and framed credentials" },
+  { src: "/images/office-07.jpeg", alt: "Conference room lined with law reports" },
+  { src: "/images/office-02.jpeg", alt: "Office library and workstations" },
+  { src: "/images/office-01.jpeg", alt: "Private desk and framed certificates" },
+  { src: "/images/office-06.jpeg", alt: "Meeting room with framed certificates" },
 ];
 
-export const FIRM_VALUES: ValueItem[] = [
-  {
-    num: '01',
-    title: 'Sovereignty',
-    description: 'We believe in protecting our clients\' independence and commercial rights. Every strategy is forged to assert your legal sovereignty, ensuring you operate from a position of absolute leverage.'
-  },
-  {
-    num: '02',
-    title: 'Precision',
-    description: 'Legal outcomes are decided by millimeters. Our team operates with painstaking thoroughness, conducting deep analytical diligence to turn ambiguous statutes into clear strategic pathways.'
-  },
-  {
-    num: '03',
-    title: 'Discretion',
-    description: 'The finest battles are those won in complete silence. We operate with elite, uncompromising confidentiality, ensuring your corporate and personal affairs are shielded from public theater.'
-  }
+export const FIRM_VALUES = [
+  { num: "01", title: "Professional integrity", description: "A principled and accountable approach to every legal engagement." },
+  { num: "02", title: "Legal excellence", description: "Well-researched, strategically developed and legally sound solutions." },
+  { num: "03", title: "Client-focused practice", description: "Clear communication and a practical understanding of each client’s circumstances and objectives." },
 ];
