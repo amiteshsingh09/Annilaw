@@ -12,9 +12,9 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Practice Areas", href: "/practice-areas" },
-    { name: "Attorneys", href: "/about#attorneys" },
+    { name: "The firm", href: "/about" },
+    { name: "Practice", href: "/practice-areas" },
+    { name: "People", href: "/about#attorneys" },
     { name: "Contact", href: "/contact" },
   ];
 
@@ -73,10 +73,10 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="group flex flex-col">
             <span className="font-serif text-lg md:text-xl lg:text-2xl tracking-[0.08em] text-firm-ivory group-hover:text-firm-gold transition-colors duration-300 font-bold uppercase">
-              BLACKWOOD & ASSOCIATES
+              WANKHEDE AND PARTNER LLP
             </span>
             <span className="text-[7.5px] font-sans tracking-[0.25em] text-firm-muted group-hover:text-firm-gold/70 transition-colors duration-300 uppercase">
-              ESTABLISHED 1987 // WE PURSUE JUSTICE
+              LEGAL PRACTICE // BILASPUR, CHHATTISGARH
             </span>
           </Link>
 

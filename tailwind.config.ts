@@ -9,11 +9,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        'firm-black': '#0D0D0B',
-        'firm-surface': '#161613',
-        'firm-gold': '#C9A84C',
-        'firm-ivory': '#F0EDE6',
-        'firm-muted': '#8A8680',
+        'firm-black': '#17120F',
+        'firm-surface': '#211A15',
+        'firm-walnut': '#2B2119',
+        'firm-brass': '#B89562',
+        'firm-rust': '#8B5E3C',
+        'firm-gold': '#B89562',
+        'firm-ivory': '#F3EFE8',
+        'firm-muted': '#9D9488',
       },
       fontFamily: {
         serif: ['var(--font-serif)', 'Georgia', 'serif'],

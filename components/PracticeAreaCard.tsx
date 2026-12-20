@@ -51,6 +51,24 @@ export default function PracticeAreaCard({
             <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.15v4.25c0 .621-.504 1.125-1.125 1.125H4.875A1.125 1.125 0 013.75 18.4V14.15m16.5 0c0-1.17-.937-2.115-2.096-2.083l-3.432.092a2.25 2.25 0 01-1.498-.315l-1.858-1.244a2.25 2.25 0 00-2.496 0L7.52 11.844a2.25 2.25 0 01-1.498.315l-3.43-.092C1.437 12.035.5 12.981.5 14.15m19.75 0a2.25 2.25 0 01-2.25 2.25H3a2.25 2.25 0 01-2.25-2.25M6.75 12V7.5a2.25 2.25 0 012.25-2.25h6a2.25 2.25 0 012.25 2.25V12m-9-6.75h9" />
           </svg>
         );
+      case "gavel":
+        return (
+          <svg className={baseClass} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M14.25 6.75l3 3m-9.75 6.75l-3 3m7.5-15l3 3m-6 0l3-3m-6.75 6.75l3 3m-6 0l3-3M4.5 19.5h15" />
+          </svg>
+        );
+      case "lightbulb":
+        return (
+          <svg className={baseClass} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 18.75v1.5m-3-4.5h6m-7.5-3.75a6 6 0 1110.5 0c-.9 1.17-1.5 2.03-1.5 3.75h-6c0-1.72-.6-2.58-1.5-3.75z" />
+          </svg>
+        );
+      case "handshake":
+        return (
+          <svg className={baseClass} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 12.75l2.25 2.25a2.12 2.12 0 003 0l.75-.75m-6.75-1.5L4.5 15.75m3-3l2.25-2.25a2.12 2.12 0 013 0l1.5 1.5m-9.75 3.75l-1.5-1.5a2.12 2.12 0 010-3l3.75-3.75a2.12 2.12 0 013 0l.75.75 1.5-1.5a2.12 2.12 0 013 0l3.75 3.75a2.12 2.12 0 010 3l-1.5 1.5" />
+          </svg>
+        );
       case "globe":
         default:
         return (
